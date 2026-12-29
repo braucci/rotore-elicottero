@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il rotore dell’elicottero</title>
+<meta name="description" content="Webapp didattica 3D sul rotore dell’elicottero: passo collettivo e ciclico, piatto oscillante, flappeggio, volo traslato, potenza e autorotazione, in 21 lezioni per la LIM. Prof. ing. Biagio Raucci.">
+<meta property="og:title" content="Il rotore dell’elicottero">
+<meta property="og:description" content="Webapp didattica 3D sul rotore dell’elicottero: passo collettivo e ciclico, piatto oscillante, flappeggio, volo traslato, potenza e autorotazione, in 21 lezioni per la LIM. Prof. ing. Biagio Raucci.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://braucci.github.io/rotore-elicottero/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Biagio Raucci">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<header id="testata">
+  <div class="marca"><b>Il rotore dell’elicottero</b><span>Prof. Biagio Raucci · Costruzioni aeronautiche</span></div>
+  <nav id="rotta" aria-label="Lezioni"></nav>
+  <div class="strumenti">
+    <button id="bTesto" aria-pressed="false" title="Nasconde il testo e allarga la scena">Nascondi testo</button>
+    <button id="bSchermo">Schermo intero</button>
+  </div>
+</header>
+
+<main id="aula">
+  <section id="pannello" aria-live="polite">
+    <div id="lezione">
+      <p id="capitolo">La macchina · Appunti § 1.1 e 5.4</p>
+      <h1 id="titolo">Un’ala che gira</h1>
+      <p id="frase">L’aereo corre per far passare l’aria sull’ala. L’elicottero può stare fermo: fa correre solo le ali.</p>
+      <p id="formula" hidden></p>
+      <div id="numeri"></div>
+    </div>
+    <div id="comandi"></div>
+    <div id="opzioni" hidden></div>
+    <button id="bTeoria" class="teoria">La teoria, con un esempio</button>
+    <article id="teoria" hidden>
+      <button id="chiudiTeoria">Torna alla lezione</button>
+      <div id="testoTeoria"></div>
+    </article>
+  </section>
+
+  <section id="scena">
+    <div id="tre"></div>
+    <canvas id="profilo" hidden></canvas>
+    <svg id="fili" aria-hidden="true"></svg>
+    <div id="etichette"></div>
+    <canvas id="molla" hidden></canvas>
+    <div id="grafico" hidden><canvas id="giro"></canvas></div>
+    <p id="avviso" hidden></p>
+  </section>
+</main>
+
+<footer id="plancia">
+  <div class="gruppo">
+    <button id="bRicomincia" title="Ricomincia la tappa" aria-label="Ricomincia la tappa"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.3-5.2M7 2.8v4.4h4.4"/></svg></button>
+    <button id="bMeno" title="Un quarto di giro indietro" aria-label="Un quarto di giro indietro">−¼</button>
+    <button id="bVia" class="via" title="Avvia o ferma (barra spaziatrice)" aria-label="Avvia o ferma"><svg viewBox="0 0 24 24"><path class="pausa" d="M8 5v14M16 5v14"/><path class="play" d="M8 4.5l11 7.5-11 7.5z"/></svg></button>
+    <button id="bPiu" title="Un quarto di giro avanti" aria-label="Un quarto di giro avanti">+¼</button>
+    <button id="bVel" class="largo" title="Rallentatore"><span>Rallentatore</span><b id="vVel">1/40</b></button>
+  </div>
+  <div class="gruppo destra">
+    <button id="bIndietro" class="passo">Indietro</button>
+    <div id="punti" aria-hidden="true"></div>
+    <button id="bAvanti" class="passo avanti">Avanti</button>
+  </div>
+</footer>
+
+<script type="module">
+  /* three.js come modulo; poi i file della webapp, uno dopo l’altro */
+  import * as THREE from './lib/three.module.min.js';
+  window.THREE = THREE;
+  for (const f of ['fisica', 'tavole', 'modello', 'scena', 'lezioni', 'app']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/' + f + '.js'; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
+</script>
+</body>
+</html>
